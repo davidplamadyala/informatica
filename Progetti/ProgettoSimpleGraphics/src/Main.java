@@ -16,10 +16,10 @@ public class Main {
                 r.setColor(new graphics.Color(255, 0, 0));
                 r.fill();
             } else if(scelta==3) {
-                Picture p = new Picture("java.png");
+                Picture p = new Picture("piantina.png");
                 p.draw();
-                Text t = new Text(170, 450, "The Duke");
-                t.setColor(new Color(255, 100, 0));
+                Text t = new Text(170, 700, "Piantina");
+                t.setColor(new Color(50, 50, 50));
                 t.grow(100, 40);
                 t.draw();
             } else if(scelta== 4){
