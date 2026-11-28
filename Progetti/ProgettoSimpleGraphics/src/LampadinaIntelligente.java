@@ -46,6 +46,9 @@ public class LampadinaIntelligente {
             this.illuminazione=0;
         }
     }
+    public boolean isAccesa() {
+        return this.accesa;
+    }
     @Override
     public String toString(){
         return "Nome: " + this.nome + ", Potenza: " +this.potenza + " watt, Stato: " + this.accesa + ", Qta: " + this.illuminazione + "%, Colore: " + this.colore;

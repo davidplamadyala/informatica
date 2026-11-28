@@ -18,10 +18,6 @@ public class Main {
             } else if(scelta==3) {
                 Picture p = new Picture("piantina.png");
                 p.draw();
-                Text t = new Text(170, 700, "Piantina");
-                t.setColor(new Color(50, 50, 50));
-                t.grow(100, 40);
-                t.draw();
             } else if(scelta== 4){
                 System.out.println("X: " + e.getX());
                 System.out.println("Y: " + e.getY());
