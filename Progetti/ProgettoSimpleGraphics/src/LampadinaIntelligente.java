@@ -28,11 +28,14 @@ public class LampadinaIntelligente {
     public void getNome(String nome){
         this.nome=nome;
     }
-    public void accendi(){
-        this.accesa=true;
+    public void accendi() {
+        this.accesa = true;
+        this.colore = "giallo";
     }
-    public void spegni(){
-        this.accesa=false;
+
+    public void spegni() {
+        this.accesa = false;
+        this.colore = "bianco";
     }
     public void aumenta_luminosita(){
         this.illuminazione+=10;
@@ -51,6 +54,12 @@ public class LampadinaIntelligente {
     }
     @Override
     public String toString(){
-        return "Nome: " + this.nome + ", Potenza: " +this.potenza + " watt, Stato: " + this.accesa + ", Qta: " + this.illuminazione + "%, Colore: " + this.colore;
+        String risultato;
+        if(this.accesa==true){
+            risultato = "accesa";
+        }else{
+            risultato="spenta";
+        }
+        return "Nome: " + this.nome + ", Potenza: " +this.potenza + " watt, Stato: " + risultato + ", Qta: " + this.illuminazione + "%, Colore: " + this.colore;
     }
 }

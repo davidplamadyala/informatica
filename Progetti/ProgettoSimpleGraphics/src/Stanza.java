@@ -7,6 +7,7 @@ public class Stanza {
     public Stanza(String nome, int x, int y) {
         this.nome = nome;
         this.lampadina = new LampadinaIntelligente(60);
+        this.lampadina.getNome(nome);
         this.ellisse = new Ellipse(x, y, 30, 30);
         aggiorna();
     }
@@ -25,7 +26,6 @@ public class Stanza {
         lampadina.accendi();
         aggiorna();
     }
-
     public void spegni() {
         lampadina.spegni();
         aggiorna();
@@ -37,5 +37,9 @@ public class Stanza {
             ellisse.setColor(new Color(120, 120, 120));
         }
         ellisse.fill();
+    }
+    @Override
+    public String toString() {
+        return lampadina.toString();
     }
 }

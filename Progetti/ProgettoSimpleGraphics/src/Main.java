@@ -1,29 +1,41 @@
 import graphics.*;
-
 import java.util.Scanner;
-
 public class Main {
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-        System.out.println("Vuoi disegnare un cerchio (1), un rettangolo(2) o un'immagine(3) o vedere X e Y dell'ellisse (4) o uscire(0)?");
-        int scelta = in.nextInt();
-        Ellipse e = new Ellipse(600, 400, 300, 300);
+        Picture piantina = new Picture("piantina.png");
+        piantina.draw();
+
+        SistemaDomotico casa = new SistemaDomotico();
+        casa.aggiungiStanza(new Stanza("Soggiorno", 400, 750));
+        casa.aggiungiStanza(new Stanza("Ingresso", 718, 700));
+        casa.aggiungiStanza(new Stanza("Cucina", 520, 300));
+        casa.aggiungiStanza(new Stanza("Camera ospiti", 190, 340));
+        casa.aggiungiStanza(new Stanza("Bagno ospiti", 170, 420));
+        casa.aggiungiStanza(new Stanza("Bagno principale", 790, 280));
+        casa.aggiungiStanza(new Stanza("Camera matrimoniale", 1217, 360));
+        casa.aggiungiStanza(new Stanza("Bagno", 1280, 560));
+        casa.aggiungiStanza(new Stanza("Studio", 957, 850));
+        casa.aggiungiStanza(new Stanza("Camera da letto", 1150, 830));
+
+        int stato = casa.getNumStanze() + 1;
+        int accendi = casa.getNumStanze() + 2;
+        int spegni = casa.getNumStanze() + 3;
+        int scelta = -1;
         while (scelta != 0) {
-            if (scelta == 1) {
-                e.draw();
-            } else if (scelta == 2) {
-                Rectangle r = new Rectangle(50, 100, 200, 400);
-                r.setColor(new graphics.Color(255, 0, 0));
-                r.fill();
-            } else if(scelta==3) {
-                Picture p = new Picture("piantina.png");
-                p.draw();
-            } else if(scelta== 4){
-                System.out.println("X: " + e.getX());
-                System.out.println("Y: " + e.getY());
-            }
-            System.out.println("Vuoi disegnare un cerchio (1), un rettangolo(2) o un'immagine(3) o vedere X e Y dell'ellisse (4) o uscire(0)?");
+            casa.stampaMenu();
             scelta = in.nextInt();
+            if (scelta == stato) {
+                System.out.println(casa);
+            } else if (scelta == accendi) {
+                casa.accendiTutte();
+            } else if (scelta == spegni) {
+                casa.spegniTutte();
+            } else if (scelta != 0 && !casa.inverti(scelta)) {
+                System.out.println("Scelta non valida");
+            }
         }
+        in.close();
+        System.exit(0);
     }
 }
