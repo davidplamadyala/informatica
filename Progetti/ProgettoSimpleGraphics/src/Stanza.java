@@ -1,19 +1,27 @@
 import graphics.*;
+
 public class Stanza {
+    private static final int diametro = 20;
+
     private String nome;
     private LampadinaIntelligente lampadina;
     private Ellipse ellisse;
 
-    public Stanza(String nome, int x, int y) {
+    public Stanza(String nome, int centroX, int centroY) {
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome della stanza non puo' essere vuoto");
+        }
         this.nome = nome;
         this.lampadina = new LampadinaIntelligente(60);
-        this.lampadina.getNome(nome);
-        this.ellisse = new Ellipse(x, y, 30, 30);
+        this.lampadina.setNome(nome);
+        this.ellisse = new Ellipse(centroX - diametro / 2, centroY - diametro / 2, diametro, diametro);
         aggiorna();
     }
+
     public String getNome() {
         return nome;
     }
+
     public void inverti() {
         if (lampadina.isAccesa()) {
             lampadina.spegni();
@@ -22,14 +30,17 @@ public class Stanza {
         }
         aggiorna();
     }
+
     public void accendi() {
         lampadina.accendi();
         aggiorna();
     }
+
     public void spegni() {
         lampadina.spegni();
         aggiorna();
     }
+
     private void aggiorna() {
         if (lampadina.isAccesa()) {
             ellisse.setColor(new Color(255, 255, 0));
@@ -38,6 +49,7 @@ public class Stanza {
         }
         ellisse.fill();
     }
+
     @Override
     public String toString() {
         return lampadina.toString();

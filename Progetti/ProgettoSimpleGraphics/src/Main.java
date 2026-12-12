@@ -7,16 +7,16 @@ public class Main {
         piantina.draw();
 
         SistemaDomotico casa = new SistemaDomotico();
-        casa.aggiungiStanza(new Stanza("Soggiorno", 400, 750));
-        casa.aggiungiStanza(new Stanza("Ingresso", 718, 700));
-        casa.aggiungiStanza(new Stanza("Cucina", 520, 300));
-        casa.aggiungiStanza(new Stanza("Camera ospiti", 190, 340));
-        casa.aggiungiStanza(new Stanza("Bagno ospiti", 170, 420));
-        casa.aggiungiStanza(new Stanza("Bagno principale", 790, 280));
-        casa.aggiungiStanza(new Stanza("Camera matrimoniale", 1217, 360));
-        casa.aggiungiStanza(new Stanza("Bagno", 1280, 560));
-        casa.aggiungiStanza(new Stanza("Studio", 957, 850));
-        casa.aggiungiStanza(new Stanza("Camera da letto", 1150, 830));
+        casa.aggiungiStanza(new Stanza("Soggiorno", 328, 470));
+        casa.aggiungiStanza(new Stanza("Ingresso", 507, 442));
+        casa.aggiungiStanza(new Stanza("Cucina", 359, 128));
+        casa.aggiungiStanza(new Stanza("Camera ospiti", 90, 151));
+        casa.aggiungiStanza(new Stanza("Bagno ospiti", 85, 237));
+        casa.aggiungiStanza(new Stanza("Bagno principale", 518, 61));
+        casa.aggiungiStanza(new Stanza("Camera matrimoniale", 953, 106));
+        casa.aggiungiStanza(new Stanza("Bagno", 919, 351));
+        casa.aggiungiStanza(new Stanza("Studio", 716, 573));
+        casa.aggiungiStanza(new Stanza("Camera da letto", 858, 526));
 
         int stato = casa.getNumStanze() + 1;
         int accendi = casa.getNumStanze() + 2;
