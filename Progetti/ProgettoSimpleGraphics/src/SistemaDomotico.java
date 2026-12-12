@@ -32,21 +32,23 @@ public class SistemaDomotico {
         }
     }
     public void stampaMenu() {
-        System.out.println("\nIn quale stanza vuoi accendere/spegnere la luce?");
+        System.out.println("\nIn quale stanza vuoi accendere/spegnere la luce?\n");
         for (int i = 0; i < numStanze; i++) {
             System.out.println((i + 1) + " - " + stanze[i].getNome());
         }
+        System.out.println("\nALTRE FUNZIONI\n");
         System.out.println((numStanze + 1) + " - Stato della casa");
         System.out.println((numStanze + 2) + " - Accendi tutte");
         System.out.println((numStanze + 3) + " - Spegni tutte");
         System.out.println("0 - Esci");
     }
+
     @Override
     public String toString() {
-        String risultato = "Sistema domotico (" + numStanze + " stanze)";
+        StringBuilder risultato = new StringBuilder("Sistema domotico (" + numStanze + " stanze)");
         for (int i = 0; i < numStanze; i++) {
-            risultato += "\n" + (i + 1) + " - " + stanze[i];
+            risultato.append("\n").append(i + 1).append(" - ").append(stanze[i]);
         }
-        return risultato;
+        return risultato.toString();
     }
 }

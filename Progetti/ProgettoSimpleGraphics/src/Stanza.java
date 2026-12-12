@@ -1,5 +1,4 @@
 import graphics.*;
-
 public class Stanza {
     private static final int diametro = 20;
 
