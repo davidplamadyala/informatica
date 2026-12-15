@@ -36,6 +36,7 @@ public class LampadinaIntelligente {
     }
 
     public boolean isAccesa() {
+
         return this.accesa;
     }
 

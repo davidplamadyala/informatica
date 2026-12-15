@@ -1,7 +1,6 @@
 import graphics.*;
 public class Stanza {
     private static final int diametro = 20;
-
     private String nome;
     private LampadinaIntelligente lampadina;
     private Ellipse ellisse;
